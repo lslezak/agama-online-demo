@@ -176,16 +176,20 @@ export async function rendered(page: Page) {
     const state = await page
       .evaluate(async () => {
         const registration = await navigator.serviceWorker.getRegistration();
-        const worker = (w?: ServiceWorker | null) => w && `${w.scriptURL} (${w.state})`;
+        // do not declare named functions in this callback: it is serialized and run in the browser,
+        // where the "__name" helper injected by esbuild (tsx, keepNames) does not exist
+        const workers = [registration?.active, registration?.waiting, registration?.installing].map(
+          (w) => w && `${w.scriptURL} (${w.state})`
+        );
         return {
           url: location.href,
           cover: !!document.getElementById("agama-demo-cover"),
           error: document.getElementById("agama-demo-error")?.innerText,
           root: document.getElementById("root")?.textContent?.slice(0, 100),
           controller: navigator.serviceWorker.controller?.scriptURL,
-          active: worker(registration?.active),
-          waiting: worker(registration?.waiting),
-          installing: worker(registration?.installing),
+          active: workers[0],
+          waiting: workers[1],
+          installing: workers[2],
           reloaded: sessionStorage.getItem("agama-demo-reloaded"),
         };
       })
