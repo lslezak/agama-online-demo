@@ -96,11 +96,11 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     container:
-      image: registry.opensuse.org/opensuse/tumbleweed:latest
+      image: registry.opensuse.org/opensuse/leap:16.1
     steps:
       - name: Configure and refresh repositories
         # disable unused repositories to have faster refresh
-        run: zypper modifyrepo -d repo-non-oss repo-openh264 repo-update && zypper ref
+        run: zypper modifyrepo -d openSUSE:repo-non-oss openSUSE:repo-openh264 && zypper ref
 
       - name: Install required packages
         run: >
