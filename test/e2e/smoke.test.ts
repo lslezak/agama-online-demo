@@ -131,7 +131,7 @@ test("all the pages of the Agama UI work", options, async () => {
   const routes = [
     ["/l10n", /Language and region/],
     ["/network", /connections/i],
-    ["/storage", /Installation devices/],
+    ["/storage", /Devices of the installation/],
     ["/storage/drives/0/partitions/add", /Configure partition/],
     ["/software", /Desktops/],
     ["/software/patterns/select", /Patterns selection/],
@@ -195,7 +195,7 @@ test("a deep link works on the first visit", options, async () => {
   // the page was reloaded once to get under the control of the worker, the hash is kept
   assert.match(await v.page.evaluate(() => location.hash), /^#\/storage/);
   await v.page.waitForFunction(() =>
-    document.getElementById("root")!.innerText.includes("Installation devices")
+    document.getElementById("root")!.innerText.includes("Devices of the installation")
   );
   assert.deepEqual(v.problems, []);
   await v.context.close();
